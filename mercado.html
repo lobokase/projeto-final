@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mercado | Fit Spear</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Efeitos de fundo -->
+    <div class="wave wave-red"></div>
+    <div class="wave wave-purple"></div>
+
+    <!-- Cabeçalho -->
+    <header class="topo-mercado">
+
+        <a href="index.html" class="logo-mercado">
+            <div class="logo-circulo">S</div>
+
+            <div class="logo-texto">
+                <h1>FIT SPEAR</h1>
+                <span>Mercado fitness</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="btn-voltar">
+            <i class="fa-solid fa-house"></i>
+            Voltar ao início
+        </a>
+
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="conteudo-mercado">
+
+        <section class="apresentacao-mercado">
+
+            <span class="etiqueta">LOJA OFICIAL</span>
+
+            <h2>
+                Seu próximo nível<br>
+                começa <span>aqui.</span>
+            </h2>
+
+            <p>
+                Encontre suplementos, roupas e acessórios para
+                acompanhar sua rotina de treinos.
+            </p>
+
+            <div class="linha-decorativa"></div>
+
+        </section>
+
+        <!-- Categorias -->
+        <section class="secao-produtos">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="subtitulo">ENCONTRE O QUE PRECISA</span>
+                    <h2>Nossos produtos</h2>
+                </div>
+
+                <i class="fa-solid fa-bag-shopping icone-secao"></i>
+            </div>
+
+            <div class="categorias">
+
+                <button id="btnTodos"
+                    class="categoria-btn ativa"
+                    onclick="filtrarCategoria('todos')">
+                    <i class="fa-solid fa-border-all"></i>
+                    Todos
+                </button>
+
+                <button class="categoria-btn"
+                    onclick="filtrarCategoria('Roupas')">
+                    <i class="fa-solid fa-shirt"></i>
+                    Roupas
+                </button>
+
+                <button class="categoria-btn"
+                    onclick="filtrarCategoria('Creatina')">
+                    <i class="fa-solid fa-bolt"></i>
+                    Creatina
+                </button>
+
+                <button class="categoria-btn"
+                    onclick="filtrarCategoria('Whey')">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    Whey
+                </button>
+
+                <button class="categoria-btn"
+                    onclick="filtrarCategoria('Pré-Treino')">
+                    <i class="fa-solid fa-fire"></i>
+                    Pré-treino
+                </button>
+
+                <button class="categoria-btn"
+                    onclick="filtrarCategoria('Vitaminas')">
+                    <i class="fa-solid fa-capsules"></i>
+                    Vitaminas
+                </button>
+
+            </div>
+
+            <!-- Os produtos são carregados pelo JavaScript -->
+            <div id="listaProdutos" class="grid-produtos"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape-mercado">
+        <div class="logo-rodape">FIT SPEAR</div>
+        <p>Seu parceiro na jornada fitness.</p>
+        <span>© 2026 Fit Spear — Todos os direitos reservados.</span>
+    </footer>
+
+    <!-- Mantém o JavaScript atual -->
+    <script src="script.js"></script>
+
+</body>
+</html>

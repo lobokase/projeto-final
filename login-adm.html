@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acesso Administrativo | Fit Spear</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            background: #080910;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-admin {
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            box-sizing: border-box;
+            background: #11121b;
+            border: 1px solid #39303d;
+            border-radius: 18px;
+        }
+
+        .logo-admin {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icone-admin {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: #e21b3c;
+            font-size: 26px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0;
+        }
+
+        h1 span {
+            color: #ed2346;
+        }
+
+        .logo-admin p {
+            color: #aaa9b6;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            box-sizing: border-box;
+            border: 1px solid #393744;
+            border-radius: 9px;
+            background: #090a11;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ed2346;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #e21b3c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #be1631;
+        }
+
+        #erro {
+            min-height: 20px;
+            color: #ff667f;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .voltar {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-admin">
+        <div class="logo-admin">
+            <div class="icone-admin">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h1>FIT <span>SPEAR</span></h1>
+            <p>Acesso exclusivo para administradores</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); loginADM();">
+            <label for="adminUser">Identificação do administrador</label>
+            <input
+                type="text"
+                id="adminUser"
+                placeholder="Digite sua identificação"
+                autocomplete="username"
+                required
+            >
+
+            <label for="adminSenha">Senha administrativa</label>
+            <input
+                type="password"
+                id="adminSenha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                <i class="fa-solid fa-lock"></i>
+                Entrar no painel
+            </button>
+
+            <p id="erro" role="alert"></p>
+        </form>
+
+        <a href="index.html" class="voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar ao site
+        </a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

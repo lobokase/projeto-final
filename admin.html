@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo - Fit Sper</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="pagina-admin">
+
+    <!-- Ondas neon -->
+    <div class="wave wave-red"></div>
+    <div class="wave wave-purple"></div>
+
+    <!-- Cabeçalho -->
+    <header class="topo-admin">
+
+        <div class="logo-admin">
+            <div class="logo-circulo">
+                S
+            </div>
+
+            <div>
+                <h1>FIT SPER</h1>
+                <span>Painel Administrativo</span>
+            </div>
+        </div>
+
+        <button class="btn-sair" onclick="sairAdmin()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair
+        </button>
+
+    </header>
+
+
+    <main class="painel">
+
+        <!-- Título -->
+        <section class="titulo-painel">
+
+            <div>
+                <span class="tag-admin">ADMINISTRADOR</span>
+
+                <h2>
+                    Painel de Controle
+                </h2>
+
+                <p>
+                    Acompanhe os principais dados do Fit Sper.
+                </p>
+            </div>
+
+            <div class="status-online">
+                <span></span>
+                Sistema online
+            </div>
+
+        </section>
+
+
+        <!-- CARDS DE ESTATÍSTICAS -->
+        <section class="estatisticas">
+
+            <!-- Acessos -->
+            <div class="card-estatistica">
+
+                <div class="icone-card azul">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div>
+                    <span>Acessos</span>
+                    <strong id="totalAcessos">0</strong>
+                    <small>Total de acessos</small>
+                </div>
+
+            </div>
+
+
+            <!-- Clientes -->
+            <div class="card-estatistica">
+
+                <div class="icone-card rosa">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <span>Clientes</span>
+                    <strong id="totalClientes">0</strong>
+                    <small>Usuários cadastrados</small>
+                </div>
+
+            </div>
+
+
+            <!-- Pedidos -->
+            <div class="card-estatistica">
+
+                <div class="icone-card roxo">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div>
+                    <span>Pedidos</span>
+                    <strong id="totalPedidos">0</strong>
+                    <small>Pedidos realizados</small>
+                </div>
+
+            </div>
+
+
+            <!-- Faturamento -->
+            <div class="card-estatistica">
+
+                <div class="icone-card azul">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                </div>
+
+                <div>
+                    <span>Faturamento</span>
+                    <strong id="faturamento">R$ 0,00</strong>
+                    <small>Valor total</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTEÚDO -->
+        <section class="conteudo-admin">
+
+
+            <!-- CLIENTES -->
+            <div class="painel-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="mini-titulo">USUÁRIOS</span>
+
+                        <h3>
+                            <i class="fa-solid fa-users"></i>
+                            Clientes cadastrados
+                        </h3>
+                    </div>
+
+                    <span class="contador" id="contadorClientes">
+                        0
+                    </span>
+
+                </div>
+
+                <div id="listaClientes" class="lista">
+                    <!-- Clientes aparecem aqui -->
+                </div>
+
+            </div>
+
+
+            <!-- PEDIDOS -->
+            <div class="painel-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="mini-titulo">VENDAS</span>
+
+                        <h3>
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            Pedidos recentes
+                        </h3>
+                    </div>
+
+                    <span class="contador" id="contadorPedidos">
+                        0
+                    </span>
+
+                </div>
+
+                <div id="listaPedidos" class="lista">
+                    <!-- Pedidos aparecem aqui -->
+                </div>
+
+            </div>
+
+
+           
+<!-- PRODUTOS -->
+<div class="painel-card produtos-painel">
+
+    <div class="card-header">
+        <div>
+            <span class="mini-titulo">ESTOQUE</span>
+            <h3>
+                <i class="fa-solid fa-box"></i>
+                Produtos cadastrados
+            </h3>
+        </div>
+
+        <span class="contador" id="contadorProdutos">0</span>
+    </div>
+
+    <!-- FORMULÁRIO PARA ADICIONAR PRODUTO -->
+    <form class="form-produto" onsubmit="event.preventDefault(); adicionarProduto();">
+
+        <h3><i class="fa-solid fa-plus"></i> Adicionar novo produto</h3>
+
+        <label for="nomeProduto">Nome do produto</label>
+        <input
+            type="text"
+            id="nomeProduto"
+            placeholder="Ex.: Whey Protein"
+        >
+
+        <label for="categoriaProduto">Categoria</label>
+        <select id="categoriaProduto" required>
+            <option value="">Selecione a categoria</option>
+            <option value="whey">Whey Protein</option>
+            <option value="creatina">Creatina</option>
+            <option value="roupas">Roupas fitness</option>
+            <option value="acessorios">Acessórios</option>
+            <option value="garrafas">Garrafas</option>
+        </select>
+
+        <label for="precoProduto">Preço (R$)</label>
+        <input
+            type="number"
+            id="precoProduto"
+            placeholder="Ex.: 99.90"
+            min="0"
+            step="0.01"
+        >
+
+        <label for="imagemProduto">Link da imagem</label>
+        <input
+            type="url"
+            id="imagemProduto"
+            placeholder="https://exemplo.com/imagem.jpg"
+        >
+
+        <label for="linkProduto">Link do produto</label>
+        <input
+            type="url"
+            id="linkProduto"
+            placeholder="https://loja.com/produto"
+            required
+        >
+
+        <button type="submit" class="btn-adicionar">
+            <i class="fa-solid fa-plus"></i>
+            Adicionar Produto
+        </button>
+
+    </form>
+
+    <!-- LISTA DE PRODUTOS -->
+    <div id="listaProdutosAdmin" class="lista produtos-lista">
+        <!-- Os produtos aparecem aqui pelo JavaScript -->
+    </div>
+
+</div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <footer>
+        <p>
+            © 2026 Fit Sper — Painel Administrativo
+        </p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

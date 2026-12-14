@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fit Sper</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+<div class="background">
+
+<!-- Ondas do fundo -->
+<div class="wave wave-red"></div>
+<div class="wave wave-purple"></div>
+
+<!-- Círculo principal -->
+<div class="login-circle">
+
+    <div class="login-box">
+
+        <h1>Entrar</h1>
+
+        <p class="subtitle">
+            Acesse sua conta Fit Sper
+        </p>
+
+        <!-- Email -->
+        <div class="input-box">
+            <span>✉</span>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+            >
+        </div>
+
+        <!-- Senha -->
+        <div class="input-box">
+            <span>🔒</span>
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+            >
+        </div>
+
+        <!-- Botão -->
+        <button
+            class="login-button"
+            onclick="login()"
+        >
+            Entrar
+
+            <strong>→</strong>
+        </button>
+
+        <!-- Mensagem de erro -->
+        <p id="erro"></p>
+
+        <!-- Divisor -->
+        <div class="divider">
+            <span>OU</span>
+        </div>
+
+        <!-- Voltar -->
+        <div class="signup">
+            <a href="index.html">
+                Voltar para o início
+            </a>
+        </div>
+
+        <!-- Cadastro -->
+        <div class="signup">
+            Ainda não possui uma conta?
+
+            <a href="cadastro.html">
+                Criar conta
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

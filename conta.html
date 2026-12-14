@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta | Fit Spear</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080910;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .conta-container {
+            width: min(900px, 92%);
+            margin: 50px auto;
+        }
+
+        .conta-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .conta-topo h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .conta-topo h1 span {
+            color: #ed2346;
+        }
+
+        .voltar-site {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .perfil-card {
+            background: #11121b;
+            border: 1px solid #302b39;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .perfil-foto {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #fotoPerfil {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            border: 3px solid #ed2346;
+            object-fit: cover;
+            background: #22232d;
+        }
+
+        .foto-botao {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #252631;
+            cursor: pointer;
+            color: white;
+        }
+
+        .foto-botao:hover {
+            background: #39303d;
+        }
+
+        #fotoArquivo {
+            display: none;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d1d1d8;
+            font-size: 14px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 13px;
+            box-sizing: border-box;
+            border: 1px solid #393744;
+            border-radius: 9px;
+            background: #090a11;
+            color: white;
+            outline: none;
+        }
+
+        .campo input:focus {
+            border-color: #ed2346;
+        }
+
+        .campo input:disabled {
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .acoes button {
+            padding: 13px 18px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .salvar {
+            background: #e21b3c;
+            color: white;
+        }
+
+        .salvar:hover {
+            background: #be1631;
+        }
+
+        .sair {
+            background: #282833;
+            color: white;
+        }
+
+        #mensagem {
+            min-height: 20px;
+            margin-top: 18px;
+            color: #7df5a2;
+        }
+
+        @media (max-width: 600px) {
+            .conta-container {
+                margin: 25px auto;
+            }
+
+            .perfil-card {
+                padding: 20px;
+            }
+
+            .campos {
+                grid-template-columns: 1fr;
+            }
+
+            .conta-topo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="conta-container">
+        <header class="conta-topo">
+            <h1>Minha <span>Conta</span></h1>
+
+            <a href="index.html" class="voltar-site">
+                <i class="fa-solid fa-arrow-left"></i> Voltar ao site
+            </a>
+        </header>
+
+        <section class="perfil-card">
+            <div class="perfil-foto">
+                <img
+                    id="fotoPerfil"
+                    alt="Foto do perfil"
+                    src="https://placehold.co/150x150/22232d/ffffff?text=Foto"
+                >
+
+                <br>
+
+                <label class="foto-botao" for="fotoArquivo">
+                    <i class="fa-solid fa-camera"></i>
+                    Escolher foto
+                </label>
+
+                <input
+                    type="file"
+                    id="fotoArquivo"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+            </div>
+
+            <form id="formConta">
+                <div class="campos">
+                    <div class="campo">
+                        <label for="nomePerfil">Nome completo</label>
+                        <input
+                            type="text"
+                            id="nomePerfil"
+                            placeholder="Seu nome"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="emailPerfil">E-mail da conta</label>
+                        <input type="email" id="emailPerfil" disabled>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefonePerfil">Telefone</label>
+                        <input
+                            type="tel"
+                            id="telefonePerfil"
+                            placeholder="Seu telefone"
+                            maxlength="20"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="cpfPerfil">CPF</label>
+                        <input
+                            type="text"
+                            id="cpfPerfil"
+                            placeholder="Seu CPF"
+                            maxlength="14"
+                        >
+                    </div>
+                </div>
+
+                <div class="acoes">
+                    <button type="submit" class="salvar">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Salvar alterações
+                    </button>
+
+                    <button
+                        type="button"
+                        class="sair"
+                        onclick="logout()"
+                    >
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair da conta
+                    </button>
+                </div>
+
+                <p id="mensagem" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

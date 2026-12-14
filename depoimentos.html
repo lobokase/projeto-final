@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Sper - Depoimentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="barra-topo">
+        <a href="index.html" class="icone-home">
+            <i class="fas fa-house"></i>
+        </a>
+    </div>
+
+    <section class="depoimentos">
+
+        <h1>Depoimentos</h1>
+
+        <p>Conte para nós o que você achou do Fit Sper!</p>
+
+        <div class="form-depoimento">
+
+            <input
+                type="text"
+                id="nomeDepoimento"
+                placeholder="Digite seu nome"
+            >
+
+            <select id="notaDepoimento">
+                <option value="">Escolha sua nota</option>
+                <option value="1">⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+            </select>
+
+            <textarea
+                id="comentarioDepoimento"
+                placeholder="Digite seu comentário">
+            </textarea>
+
+            <button onclick="adicionarDepoimento()">
+                Enviar depoimento
+            </button>
+
+        </div>
+
+        <div id="listaDepoimentos"></div>
+
+    </section>
+
+    <script src="script.js"></script>
+    
+    <section id="depoimentos">
+        <h2>O que nossos clientes dizem</h2>
+    
+        <div id="depoimento-container"></div>
+    
+        <div id="dots-container"></div>
+    </section>
+
+</body>
+</html>
